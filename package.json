@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-isabela-duarte",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild fonte/cena.js --bundle --minify --format=iife --target=es2021 --outfile=cena.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}
