@@ -319,6 +319,17 @@ footer em{font-style:normal;color:var(--pink)}
 .kuromi .setor,.kuromi .livro{--cor:#ff8fc7!important}
 .kuromi .painel,.kuromi nav{background:#120c17}
 @media(max-width:600px){.links{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}}
+
+/* situação do projeto e mapa por área */
+.painel>.sit{display:flex;align-items:center;gap:9px;font-size:14.5px;margin-top:10px;color:var(--soft)}
+.sit i{width:9px;height:9px;border-radius:50%;flex:none;background:#3fe08e}.sit.pronto i{background:#8fc7ff}.sit.obra i{background:#ffc46b}.sit.ideia i{background:none;border:2px solid #ff8fc7}
+.mapa{list-style:none;padding:0;margin:44px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;text-align:left}
+.mapa li{background:#0d0e18;border:1px solid var(--line);border-top:3px solid var(--cor);border-radius:16px;padding:20px 18px}
+.mapa h3{font-size:17px;line-height:1.25}.chamada .mapa p{font-size:14.5px;margin:6px 0 12px}
+.mapa a{display:flex;align-items:center;min-height:40px;font-weight:600;font-size:15.5px;text-decoration:none;color:var(--cor)}.mapa a:hover,.mapa a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1060px){.mapa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mapa{grid-template-columns:minmax(0,1fr)}}
+.chamada>p{background:#0d0e18;border:1px solid var(--line);border-radius:16px;padding:14px 20px;width:fit-content;max-width:min(100%,62ch)}
 </style>
 </head>
 <body>
@@ -333,7 +344,7 @@ footer em{font-style:normal;color:var(--pink)}
 </nav>
 
 <aside id="sabre" aria-label="Progresso da viagem">
-  <div id="marcos"><a href="#inicio"><span>Início</span></a><a href="#stack"><span>Joias da stack</span></a><a href="#ocean-eye"><span>Ocean Eye</span></a><a href="#sentinel-soc"><span>Sentinel SOC</span></a><a href="#api-shield"><span>API Shield</span></a><a href="#threat-atlas"><span>Threat Atlas</span></a><a href="#cloud-sentinel"><span>Cloud Sentinel</span></a><a href="#forensic-lab"><span>Forensic Lab</span></a><a href="#insumos"><span>API de Insumos</span></a><a href="#neural-rose"><span>Neural Rose</span></a><a href="#multiverso"><span>Outros projetos</span></a><a href="#trajetoria"><span>Trajetória</span></a><a href="#livros"><span>Livros</span></a><a href="#contato"><span>Contato</span></a></div>
+  <div id="marcos"><a href="#inicio"><span>Início</span></a><a href="#stack"><span>Joias da stack</span></a><a href="#ocean-eye"><span>Ocean Eye</span></a><a href="#fio-clinico"><span>Fio Clínico</span></a><a href="#sentinel-soc"><span>Sentinel SOC</span></a><a href="#api-shield"><span>API Shield</span></a><a href="#threat-atlas"><span>Threat Atlas</span></a><a href="#cloud-sentinel"><span>Cloud Sentinel</span></a><a href="#forensic-lab"><span>Forensic Lab</span></a><a href="#insumos"><span>API de Insumos</span></a><a href="#neural-rose"><span>Neural Rose</span></a><a href="#multiverso"><span>Outros projetos</span></a><a href="#trajetoria"><span>Trajetória</span></a><a href="#livros"><span>Livros</span></a><a href="#contato"><span>Contato</span></a></div>
   <div class="lamina"><i></i></div>
   <button id="cabo" type="button" aria-label="Trocar a cor do sabre"><svg viewBox="0 0 14 60" aria-hidden="true"><rect x="2" width="10" height="6" rx="1" fill="#d9d4e8"/><rect x="3" y="6" width="8" height="14" fill="#8d86a3"/><rect x="2" y="20" width="10" height="5" fill="#d9d4e8"/><circle cx="7" cy="15" r="2" fill="#ff6fb5"/><path d="M3 25h8v28H3z" fill="#262033"/><path d="M3 29h8M3 34h8M3 39h8M3 44h8M3 49h8" stroke="#8d86a3" stroke-width="1.600"/><rect x="2" y="53" width="10" height="6" rx="2" fill="#d9d4e8"/></svg></button>
 </aside>
@@ -366,7 +377,7 @@ footer em{font-style:normal;color:var(--pink)}
       <h2>Quem está no comando</h2>
       <p>Construo APIs em ASP.NET Core e FastAPI, front-end em Angular, PostgreSQL com dados geográficos e infraestrutura na AWS. Estudo cibersegurança em paralelo e levo isso para o código: cinco dos meus projetos são ferramentas de defesa, ataque autorizado e perícia.</p>
       <p>Formada em Análise e Desenvolvimento de Sistemas. Moro em Itu, SP. Fora do código, escrevo: tenho dois livros publicados.</p>
-      <div class="nums"><div><b>26</b><span>repositórios públicos</span></div><div><b>500+</b><span>testes automatizados</span></div><div><b>34,6 mil</b><span>linhas nos 7 projetos principais</span></div><div><b>2</b><span>livros publicados</span></div></div>
+      <div class="nums"><div><b>28</b><span>repositórios públicos</span></div><div><b>500+</b><span>testes automatizados</span></div><div><b>39,5 mil</b><span>linhas nos 8 projetos principais</span></div><div><b>2</b><span>livros publicados</span></div></div>
     </div>
     <div class="ed">
       <input type="radio" name="aba" id="t1" checked>
@@ -388,8 +399,8 @@ footer em{font-style:normal;color:var(--pink)}
       </div>
 
       <div class="pane" id="p3">
-<pre class="code"><span class="l"><span class="t">~</span> <span class="p">$</span> gh repo list beladevduarte --limit 8</span><span class="l"> </span><span class="l">forensic-lab                    <span class="p">C#          </span><span class="n">dez 2026</span></span><span class="l">cloud-sentinel                  <span class="p">Python      </span><span class="n">dez 2026</span></span><span class="l">threat-atlas                    <span class="p">Python      </span><span class="n">dez 2026</span></span><span class="l">api-shield                      <span class="p">C#          </span><span class="n">dez 2026</span></span><span class="l">sentinel-soc                    <span class="p">Python      </span><span class="n">dez 2026</span></span><span class="l">ocean-eye-marine-intelligence   <span class="p">TypeScript  </span><span class="n">dez 2026</span></span><span class="l">NEURAL_ROSE.md                  <span class="p">HTML        </span><span class="n">jun 2026</span></span><span class="l">api-gestao-insumos              <span class="p">C#          </span><span class="n">mar 2026</span></span><span class="l"> </span><span class="l"><span class="t">~</span> <span class="p">$</span> docker compose up --build</span><span class="l"><span class="p"> ✔</span> api       <span class="p">Started</span></span><span class="l"><span class="p"> ✔</span> frontend  <span class="p">Started</span></span><span class="l"><span class="p"> ✔</span> acustica  <span class="p">Started</span></span><span class="l"> </span><span class="l"><span class="t">~</span> <span class="p">$</span> echo $FORCA</span><span class="l"><span class="s">que ela esteja com você</span></span><span class="l"> </span><span class="l"><span class="t">~</span> <span class="p">$</span> <span class="cur"></span></span></pre>
-        <div class="ed-bar"><span>zsh · ~/beladevduarte</span><span>Ln 19 · UTF-8</span></div>
+<pre class="code"><span class="l"><span class="t">~</span> <span class="p">$</span> gh repo list beladevduarte --limit 9</span><span class="l"> </span><span class="l">fio-clinico                     <span class="p">C#          </span><span class="n">dez 2026</span></span><span class="l">forensic-lab                    <span class="p">C#          </span><span class="n">dez 2026</span></span><span class="l">cloud-sentinel                  <span class="p">Python      </span><span class="n">dez 2026</span></span><span class="l">threat-atlas                    <span class="p">Python      </span><span class="n">dez 2026</span></span><span class="l">api-shield                      <span class="p">C#          </span><span class="n">dez 2026</span></span><span class="l">sentinel-soc                    <span class="p">Python      </span><span class="n">dez 2026</span></span><span class="l">ocean-eye-marine-intelligence   <span class="p">TypeScript  </span><span class="n">dez 2026</span></span><span class="l">NEURAL_ROSE.md                  <span class="p">HTML        </span><span class="n">jun 2026</span></span><span class="l">api-gestao-insumos              <span class="p">C#          </span><span class="n">mar 2026</span></span><span class="l"> </span><span class="l"><span class="t">~</span> <span class="p">$</span> docker compose up --build</span><span class="l"><span class="p"> ✔</span> api       <span class="p">Started</span></span><span class="l"><span class="p"> ✔</span> frontend  <span class="p">Started</span></span><span class="l"><span class="p"> ✔</span> acustica  <span class="p">Started</span></span><span class="l"> </span><span class="l"><span class="t">~</span> <span class="p">$</span> echo $FORCA</span><span class="l"><span class="s">que ela esteja com você</span></span><span class="l"> </span><span class="l"><span class="t">~</span> <span class="p">$</span> <span class="cur"></span></span></pre>
+        <div class="ed-bar"><span>zsh · ~/beladevduarte</span><span>Ln 20 · UTF-8</span></div>
       </div>
     </div>
   </div>
@@ -402,21 +413,23 @@ footer em{font-style:normal;color:var(--pink)}
     <p>Escolha uma joia para acender. Com as seis reunidas, dá para estalar os dedos.</p>
     <div class="joias"><div class="joia" data-joia="0" style="--j:#a45cff"><button type="button"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0 23 8v14l-11 8L1 22V8z" fill="#a45cff"/><path d="M12 0 1 8l6 3zM12 30l11-8-6-3z" fill="#fff" opacity=".45"/><path d="M7 11h10v8H7z" fill="#fff" opacity=".22"/><path d="M1 22V8l6 3v8z" fill="#000" opacity=".18"/></svg><b>Back-end</b><em>Poder</em></button><p>APIs REST em camadas, regras de negócio no servidor, erros padronizados.</p><div class="chips"><span>C#</span><span>.NET 10</span><span>ASP.NET Core</span><span>Minimal APIs</span><span>Python</span><span>FastAPI</span><span>Java</span><span>Spring Boot</span><span>Spring Security</span></div></div><div class="joia" data-joia="1" style="--j:#3d8bff"><button type="button"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0 23 8v14l-11 8L1 22V8z" fill="#3d8bff"/><path d="M12 0 1 8l6 3zM12 30l11-8-6-3z" fill="#fff" opacity=".45"/><path d="M7 11h10v8H7z" fill="#fff" opacity=".22"/><path d="M1 22V8l6 3v8z" fill="#000" opacity=".18"/></svg><b>Front-end</b><em>Espaço</em></button><p>Telas reativas com estados de carregando, vazio e erro; acessível pelo teclado.</p><div class="chips"><span>Angular</span><span>signals</span><span>TypeScript</span><span>Leaflet</span><span>HTML</span><span>CSS/SCSS</span></div></div><div class="joia" data-joia="2" style="--j:#ff4356"><button type="button"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0 23 8v14l-11 8L1 22V8z" fill="#ff4356"/><path d="M12 0 1 8l6 3zM12 30l11-8-6-3z" fill="#fff" opacity=".45"/><path d="M7 11h10v8H7z" fill="#fff" opacity=".22"/><path d="M1 22V8l6 3v8z" fill="#000" opacity=".18"/></svg><b>Segurança</b><em>Realidade</em></button><p>Detecção, inteligência de ameaças, perícia e pentest com resultado antes e depois.</p><div class="chips"><span>OWASP API Top 10</span><span>MITRE ATT&amp;CK</span><span>Sigma</span><span>STIX 2.1</span><span>OWASP ZAP</span><span>Wazuh</span><span>JWT</span><span>CORS</span><span>rate limit</span><span>CSP</span><span>pentest</span><span>Ethical Hacking</span></div></div><div class="joia" data-joia="3" style="--j:#ff9838"><button type="button"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0 23 8v14l-11 8L1 22V8z" fill="#ff9838"/><path d="M12 0 1 8l6 3zM12 30l11-8-6-3z" fill="#fff" opacity=".45"/><path d="M7 11h10v8H7z" fill="#fff" opacity=".22"/><path d="M1 22V8l6 3v8z" fill="#000" opacity=".18"/></svg><b>Qualidade</b><em>Alma</em></button><p>Teste junto de cada mudança, cobertura medida e bug com teste que o reproduz.</p><div class="chips"><span>xUnit</span><span>Vitest</span><span>pytest</span><span>JUnit</span><span>BDD</span><span>SOLID</span><span>Clean Architecture</span></div></div><div class="joia" data-joia="4" style="--j:#35e07f"><button type="button"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0 23 8v14l-11 8L1 22V8z" fill="#35e07f"/><path d="M12 0 1 8l6 3zM12 30l11-8-6-3z" fill="#fff" opacity=".45"/><path d="M7 11h10v8H7z" fill="#fff" opacity=".22"/><path d="M1 22V8l6 3v8z" fill="#000" opacity=".18"/></svg><b>Cloud e DevOps</b><em>Tempo</em></button><p>Ambiente que sobe com um comando e CI em cada parte do projeto.</p><div class="chips"><span>Docker Compose</span><span>GitHub Actions</span><span>Terraform</span><span>nginx</span><span>AWS Lambda</span><span>S3</span><span>EC2</span><span>CloudFormation</span><span>CIS AWS</span></div></div><div class="joia" data-joia="5" style="--j:#ffdb4d"><button type="button"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0 23 8v14l-11 8L1 22V8z" fill="#ffdb4d"/><path d="M12 0 1 8l6 3zM12 30l11-8-6-3z" fill="#fff" opacity=".45"/><path d="M7 11h10v8H7z" fill="#fff" opacity=".22"/><path d="M1 22V8l6 3v8z" fill="#000" opacity=".18"/></svg><b>Dados</b><em>Mente</em></button><p>Modelagem, migrations sem perder histórico e consultas geográficas.</p><div class="chips"><span>PostgreSQL</span><span>PostGIS</span><span>MySQL</span><span>SQLite</span><span>EF Core</span><span>SQLAlchemy</span><span>JPA</span><span>Hibernate</span></div></div></div>
     <h3 class="sub">Linguagens</h3>
-    <div class="langbar" aria-hidden="true"><i style="width:33.7%;background:#a98bff"></i><i style="width:26.7%;background:#3fe08e"></i><i style="width:24.3%;background:#ffc46b"></i><i style="width:9.8%;background:#6aa9ff"></i><i style="width:4%;background:#ff6fb5"></i><i style="width:1.5%;background:#ff8a3c"></i></div>
-    <ul class="legenda"><li><i style="background:#a98bff"></i><b>TypeScript</b><em>33,7% · 11.691</em></li><li><i style="background:#3fe08e"></i><b>C#</b><em>26,7% · 9.255</em></li><li><i style="background:#ffc46b"></i><b>Python</b><em>24,3% · 8.425</em></li><li><i style="background:#6aa9ff"></i><b>CSS/SCSS</b><em>9,8% · 3.393</em></li><li><i style="background:#ff6fb5"></i><b>HTML</b><em>4,0% · 1.396</em></li><li><i style="background:#ff8a3c"></i><b>Terraform</b><em>1,5% · 523</em></li></ul>
-    <p class="fonte">Linhas de código por linguagem nos sete projetos principais: Ocean Eye, API de Insumos (branch de evolução) e os cinco de segurança. Migrations geradas e dependências não entram na conta.</p>
+    <div class="langbar" aria-hidden="true"><i style="width:31.7%;background:#a98bff"></i><i style="width:31.3%;background:#3fe08e"></i><i style="width:21.9%;background:#ffc46b"></i><i style="width:9.2%;background:#6aa9ff"></i><i style="width:3.6%;background:#ff6fb5"></i><i style="width:1.3%;background:#ff8a3c"></i><i style="width:1%;background:#ffe066"></i></div>
+    <ul class="legenda"><li><i style="background:#a98bff"></i><b>TypeScript</b><em>31,7% · 12.498</em></li><li><i style="background:#3fe08e"></i><b>C#</b><em>31,3% · 12.349</em></li><li><i style="background:#ffc46b"></i><b>Python</b><em>21,9% · 8.634</em></li><li><i style="background:#6aa9ff"></i><b>CSS/SCSS</b><em>9,2% · 3.645</em></li><li><i style="background:#ff6fb5"></i><b>HTML</b><em>3,6% · 1.439</em></li><li><i style="background:#ff8a3c"></i><b>Terraform</b><em>1,3% · 523</em></li><li><i style="background:#ffe066"></i><b>JavaScript</b><em>1,0% · 385</em></li></ul>
+    <p class="fonte">Linhas de código por linguagem nos oito projetos principais: Ocean Eye, API de Insumos (branch de evolução), Fio Clínico e os cinco de segurança. Migrations, dados gerados e dependências não entram na conta.</p>
   </article>
 </section>
 
-<div id="projetos" class="chamada"><h2>Projetos</h2><p>Cada um virou um lugar. Arraste as figuras para girar, clique no espaço vazio para soltar uma onda e segure para abrir um buraco negro.</p></div>
+<div id="projetos" class="chamada"><h2>Projetos</h2><p>Cada um virou um lugar. Arraste as figuras para girar, clique no espaço vazio para soltar uma onda e segure para abrir um buraco negro.</p>
+  <ul class="mapa"><li style="--cor:#ff6b78"><h3>Cibersegurança</h3><p>Detectar, investigar e testar</p><a href="#sentinel-soc">Sentinel SOC</a><a href="#threat-atlas">Threat Atlas</a><a href="#api-shield">API Shield</a><a href="#forensic-lab">Forensic Lab</a></li><li style="--cor:#8fc7ff"><h3>Nuvem e DevSecOps</h3><p>Barrar a falha antes do deploy</p><a href="#cloud-sentinel">Cloud Sentinel</a></li><li style="--cor:#3fe08e"><h3>Engenharia de software</h3><p>Do banco de dados à interface</p><a href="#insumos">API de Insumos</a><a href="#neural-rose">Neural Rose</a></li><li style="--cor:#35d6c0"><h3>Saúde</h3><p>Histórico clínico com origem</p><a href="#fio-clinico">Fio Clínico</a></li><li style="--cor:#4fd6ff"><h3>Ciência e ambiente</h3><p>Dados reais do oceano</p><a href="#ocean-eye">Ocean Eye</a></li></ul></div>
 
 <section class="setor fig-e" id="ocean-eye" data-forma="baleia" data-lado="e" data-fala="Planeta-oceano à vista. Aquela ali é uma jubarte." style="--cor:#4fd6ff">
   <div class="vitrine"><img class="still" src="telas/cena-baleia.webp" alt="Baleia-jubarte formada por pontos de luz, nadando sob a superfície do mar" loading="lazy" width="900" height="900"><div class="placa"><b>Planeta-oceano</b><span>Habitado por uma jubarte</span></div></div>
   <article class="painel">
     <span class="tag">Projeto principal · 2026</span>
     <h3>Ocean Eye</h3>
+    <p class="sit ar"><i></i>No ar: dá para testar agora</p>
     <p>Plataforma de monitoramento oceânico para equipes de pesquisa. Junta num lugar só registros científicos de biodiversidade, temperatura do mar por satélite, diário de expedições e análise acústica de gravações de hidrofone. A interface separa dado real, dado de campo e dado simulado, e mostra a origem de cada número.</p>
-    <figure class="galeria"><img src="telas/painel.webp" alt="Painel do Ocean Eye com os dados do mergulho" width="1200" height="750"><figcaption>Painel do Ocean Eye com os dados do mergulho</figcaption><div><button type="button" aria-pressed="true" data-src="telas/painel.webp" data-alt="Painel do Ocean Eye com os dados do mergulho">Painel</button><button type="button" aria-pressed="false" data-src="telas/mapa.webp" data-alt="Mapa de biodiversidade com ocorrências do OBIS">Mapa</button><button type="button" aria-pressed="false" data-src="telas/especies.webp" data-alt="Catálogo de espécies da costa brasileira, com fotos">Espécies</button><button type="button" aria-pressed="false" data-src="telas/oceanografia.webp" data-alt="Temperatura da superfície do mar medida pela NOAA">Oceanografia</button><button type="button" aria-pressed="false" data-src="telas/acustica.webp" data-alt="Espectrograma de uma gravação de hidrofone">Acústica</button><button type="button" aria-pressed="false" data-src="telas/expedicoes.webp" data-alt="Missões, embarcações e diário de avistamentos">Expedições</button></div></figure>
+    <figure class="galeria"><img src="telas/painel.webp" alt="Painel do Ocean Eye com os dados do mergulho" loading="lazy" width="1200" height="750"><figcaption>Painel do Ocean Eye com os dados do mergulho</figcaption><div><button type="button" aria-pressed="true" data-src="telas/painel.webp" data-alt="Painel do Ocean Eye com os dados do mergulho">Painel</button><button type="button" aria-pressed="false" data-src="telas/mapa.webp" data-alt="Mapa de biodiversidade com ocorrências do OBIS">Mapa</button><button type="button" aria-pressed="false" data-src="telas/especies.webp" data-alt="Catálogo de espécies da costa brasileira, com fotos">Espécies</button><button type="button" aria-pressed="false" data-src="telas/oceanografia.webp" data-alt="Temperatura da superfície do mar medida pela NOAA">Oceanografia</button><button type="button" aria-pressed="false" data-src="telas/acustica.webp" data-alt="Espectrograma de uma gravação de hidrofone">Acústica</button><button type="button" aria-pressed="false" data-src="telas/expedicoes.webp" data-alt="Missões, embarcações e diário de avistamentos">Expedições</button></div></figure>
     <ul class="mods"><li><b>Biodiversidade</b><span>mapa de ocorrências com camada de concentração em células de 0,5°</span></li><li><b>Espécies</b><span>17 espécies da costa brasileira, com foto, status IUCN e mapa próprio</span></li><li><b>Oceanografia</b><span>temperatura da superfície do mar dos últimos 30 dias, com anomalia</span></li><li><b>Expedições</b><span>missões, embarcações e diário de avistamentos</span></li><li><b>Modo offline</b><span>registro em alto-mar sem sinal, que sincroniza quando a conexão volta</span></li><li><b>Acústica</b><span>espectrograma no navegador e detecção por faixa de frequência</span></li><li><b>Alertas</b><span>aquecimento acima do limiar de branqueamento e espécies ameaçadas</span></li></ul>
     <div class="stats"><div><b>11</b><span>pull requests</span></div><div><b>65</b><span>commits</span></div><div><b>5</b><span>fontes de dados públicas</span></div><div><b>3</b><span>linguagens: C#, TypeScript e Python</span></div></div>
     <div class="botoes"><a class="btn pri" href="https://beladevduarte.github.io/ocean-eye-marine-intelligence/" target="_blank" rel="noopener">Mergulhar na demonstração</a><a class="btn" href="https://github.com/beladevduarte/ocean-eye-marine-intelligence" target="_blank" rel="noopener">Repositório</a><a class="btn" href="https://github.com/beladevduarte/ocean-eye-marine-intelligence/pulls?q=is%3Apr" target="_blank" rel="noopener">Histórico de PRs</a></div>
@@ -464,12 +477,29 @@ footer em{font-style:normal;color:var(--pink)}
         </ol>
       </div></div></section>
 
+<section class="setor fig-e" id="fio-clinico" data-forma="helice" data-lado="e" data-fala="Ala médica. Todos os pacientes aqui são inventados." style="--cor:#35d6c0">
+  <div class="vitrine"><img class="still" src="telas/cena-helice.webp" alt="Dupla hélice formada por pontos de luz verde-água e rosa, atravessada por uma linha de batimento" loading="lazy" width="900" height="900"><div class="placa"><b>Ala médica</b><span>Segue o fio até a origem</span></div></div>
+  <article class="painel">
+    <span class="tag">Tecnologia em saúde · 2026</span>
+    <h3>Fio Clínico</h3>
+    <p class="sit obra"><i></i>Em construção: telas prontas, leitura em andamento, API planejada</p>
+    <p>Exames de um lado, consultas do outro, pedidos que ninguém lembra se foram feitos. O Fio Clínico junta tudo numa linha do tempo e mostra de qual laudo, página e linha saiu cada valor. Não dá diagnóstico nem interpreta resultados, e todos os dados são fictícios.</p>
+    <figure class="galeria"><img src="telas/fio-laudos.webp" alt="Cada valor ao lado da página de onde saiu, com o trecho marcado" loading="lazy" width="1200" height="750"><figcaption>Cada valor ao lado da página de onde saiu, com o trecho marcado</figcaption><div><button type="button" aria-pressed="true" data-src="telas/fio-laudos.webp" data-alt="Cada valor ao lado da página de onde saiu, com o trecho marcado">Laudos</button><button type="button" aria-pressed="false" data-src="telas/fio-evolucao.webp" data-alt="O mesmo exame ao longo do tempo, com a faixa impressa por cada laboratório">Evolução</button><button type="button" aria-pressed="false" data-src="telas/fio-revisao.webp" data-alt="A pessoa confere cada valor lido antes de ele entrar no histórico">Revisão</button><button type="button" aria-pressed="false" data-src="telas/fio-consulta.webp" data-alt="Resumo de uma folha para levar à consulta">Consulta</button></div></figure>
+    <div class="stats"><div><b>110</b><span>laudos fictícios com gabarito</span></div><div><b>11</b><span>formatos de laboratório</span></div><div><b>42,6 → 87,6%</b><span>acerto em formatos nunca vistos</span></div><div><b>95%</b><span>é a meta, ainda não atingida</span></div></div>
+    <ul class="mods"><li><b>Origem de cada valor</b><span>laudo, página e linha ficam guardados junto do número</span></li><li><b>Leitura por regras</b><span>sem IA: quando algo não fecha, o valor é marcado como duvidoso e o motivo aparece</span></li><li><b>Medição honesta</b><span>o leitor é congelado antes de ver formatos novos, e o primeiro resultado é o que vale</span></li><li><b>Revisão humana</b><span>nenhum valor lido vira dado sem uma pessoa confirmar</span></li></ul>
+    <div class="chips"><span>C#</span><span>.NET</span><span>JavaScript</span><span>leitura de PDF</span><span>xUnit</span></div>
+    <div class="botoes"><a class="btn pri" href="https://github.com/beladevduarte/fio-clinico" target="_blank" rel="noopener">Ver repositório</a></div>
+  </article>
+</section>
+
 <section class="setor fig-d" id="sentinel-soc" data-forma="estacao" data-lado="d" data-fala="Isso não é uma lua. É um centro de segurança." style="--cor:#ff6b78">
   <div class="vitrine"><img class="still" src="telas/cena-estacao.webp" alt="Estação espacial esférica formada por pontos de luz, cercada por anéis de radar" loading="lazy" width="900" height="900"><div class="placa"><b>Estação de vigilância</b><span>Isso não é uma lua</span></div></div>
   <article class="painel">
     <span class="tag">Cibersegurança · defesa</span>
     <h3>Sentinel SOC</h3>
+    <p class="sit ar"><i></i>No ar: dá para testar agora</p>
     <p>Centro de operações de segurança em miniatura. Coleta logs de servidores Linux, Windows, nginx e Wazuh, detecta invasão e comportamento anormal, agrupa os alertas em incidentes e dá ao analista um painel em tempo real para investigar e registrar a resposta.</p>
+    <figure class="galeria"><img src="telas/sentinel-visao.webp" alt="Painel das últimas 24 horas: eventos, alertas e entidades de maior risco" loading="lazy" width="1200" height="750"><figcaption>Painel das últimas 24 horas: eventos, alertas e entidades de maior risco</figcaption><div><button type="button" aria-pressed="true" data-src="telas/sentinel-visao.webp" data-alt="Painel das últimas 24 horas: eventos, alertas e entidades de maior risco">Visão geral</button><button type="button" aria-pressed="false" data-src="telas/sentinel-incidentes.webp" data-alt="Incidentes abertos, agrupados por entidade e etapa da resposta">Incidentes</button><button type="button" aria-pressed="false" data-src="telas/sentinel-incidente.webp" data-alt="Um ataque do começo ao fim: linha do tempo, cadeia de ataque e técnicas">Investigação</button><button type="button" aria-pressed="false" data-src="telas/sentinel-regras.webp" data-alt="Regras de detecção com severidade, tática e técnica do MITRE ATT&amp;CK">Regras</button></div></figure>
     <ul class="mods"><li><b>Assinaturas</b><span>18 regras em YAML num subconjunto do formato Sigma</span></li><li><b>Correlação</b><span>força bruta, password spraying, viagem impossível e login fora do expediente</span></li><li><b>Anomalia</b><span>primeiro acesso de um IP e volume fora da média das últimas 24 h</span></li><li><b>Incidentes</b><span>a severidade sobe sozinha quando o ataque passa por três táticas do MITRE ATT&amp;CK</span></li><li><b>Resposta</b><span>fluxo do novo ao resolvido, com responsável, anotações e relatório</span></li></ul>
     <figure class="saida"><figcaption>Uma das regras do repositório</figcaption><pre>id: LNX-006
 title: Comando de download e execução via sudo
@@ -477,7 +507,7 @@ severity: high
 tactic: execution
 mitre: [T1059.004, T1105]</pre></figure>
     <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Angular 22</span><span>Wazuh</span><span>Docker</span></div>
-    <div class="botoes"><a class="btn pri" href="https://github.com/beladevduarte/sentinel-soc" target="_blank" rel="noopener">Ver repositório</a></div>
+    <div class="botoes"><a class="btn pri" href="https://beladevduarte.github.io/sentinel-soc/" target="_blank" rel="noopener">Investigar um ataque</a><a class="btn" href="https://github.com/beladevduarte/sentinel-soc" target="_blank" rel="noopener">Repositório</a></div>
   </article>
 </section>
 
@@ -486,6 +516,7 @@ mitre: [T1059.004, T1105]</pre></figure>
   <article class="painel">
     <span class="tag">Cibersegurança · ataque autorizado</span>
     <h3>API Shield</h3>
+    <p class="sit pronto"><i></i>Funciona: roda na sua máquina, com laboratório incluído</p>
     <p>Scanner de segurança de APIs guiado pelo contrato OpenAPI. Entende quais rotas exigem login e testa as falhas do OWASP API Security Top 10 (2023) que scanners genéricos não pegam sem contexto: um usuário lendo dados de outro, usuário comum em rota administrativa, JWT forjável. Os achados do OWASP ZAP entram no mesmo relatório.</p>
     <figure class="saida"><figcaption>Scan no VulnerableBank, o laboratório do projeto</figcaption><pre>Nota F · 19 achados (crítica 2, alta 8, média 4, baixa 3, info 2)
 [Crítica] API2-JWT-ALG-NONE
@@ -504,11 +535,13 @@ mitre: [T1059.004, T1105]</pre></figure>
   <article class="painel">
     <span class="tag">Cibersegurança · inteligência de ameaças</span>
     <h3>Threat Atlas</h3>
+    <p class="sit ar"><i></i>No ar: dá para testar agora</p>
     <p>Plataforma para consultar indicadores de comprometimento, cruzar o que oito fontes públicas dizem sobre eles, explicar o risco calculado e organizar tudo em campanhas mapeadas no MITRE ATT&amp;CK.</p>
+    <figure class="galeria"><img src="telas/atlas-indicador.webp" alt="Indicador com a conta do risco aberta, fonte por fonte" loading="lazy" width="1200" height="750"><figcaption>Indicador com a conta do risco aberta, fonte por fonte</figcaption><div><button type="button" aria-pressed="true" data-src="telas/atlas-indicador.webp" data-alt="Indicador com a conta do risco aberta, fonte por fonte">Risco</button><button type="button" aria-pressed="false" data-src="telas/atlas-consulta.webp" data-alt="Consulta de indicadores e resumo da base">Consulta</button><button type="button" aria-pressed="false" data-src="telas/atlas-attack.webp" data-alt="Técnicas observadas na matriz do MITRE ATT&amp;CK">ATT&amp;CK</button></div></figure>
     <ul class="mods"><li><b>Risco explicável</b><span>nota de 0 a 100 com a conta aberta por fonte: confiabilidade, confiança e idade</span></li><li><b>Reconhecimento</b><span>IP, domínio, URL, hash, e-mail e CVE, inclusive em formato desarmado</span></li><li><b>Extração</b><span>cola um relatório ou log e recebe a lista de indicadores</span></li><li><b>Correlação</b><span>grafo que liga IPs, domínios, URLs e hashes, com navegação até 3 saltos</span></li><li><b>Compartilhamento</b><span>campanhas em STIX 2.1 e camada do ATT&amp;CK Navigator</span></li></ul>
     <div class="stats"><div><b>8</b><span>fontes públicas de ameaças</span></div><div><b>0–100</b><span>risco com a conta aberta</span></div><div><b>3</b><span>saltos no grafo de relações</span></div><div><b>2.1</b><span>versão do STIX exportado</span></div></div>
     <div class="chips"><span>Python</span><span>FastAPI</span><span>Angular</span><span>PostgreSQL</span><span>MITRE ATT&amp;CK</span><span>STIX 2.1</span></div>
-    <div class="botoes"><a class="btn pri" href="https://github.com/beladevduarte/threat-atlas" target="_blank" rel="noopener">Ver repositório</a></div>
+    <div class="botoes"><a class="btn pri" href="https://beladevduarte.github.io/threat-atlas/" target="_blank" rel="noopener">Consultar um indicador</a><a class="btn" href="https://github.com/beladevduarte/threat-atlas" target="_blank" rel="noopener">Repositório</a></div>
   </article>
 </section>
 
@@ -517,6 +550,7 @@ mitre: [T1059.004, T1105]</pre></figure>
   <article class="painel">
     <span class="tag">Cibersegurança · AWS</span>
     <h3>Cloud Sentinel</h3>
+    <p class="sit pronto"><i></i>Funciona: roda na sua máquina ou no pull request</p>
     <p>Auditoria de postura de segurança na AWS em dois momentos: antes do deploy, lendo o plano do Terraform no pull request, e depois, lendo a conta real com um papel somente leitura e sem chave guardada no repositório. As mesmas regras valem para os dois.</p>
     <ul class="mods"><li><b>Verificações</b><span>identidade, armazenamento, rede, computação e registro, no CIS AWS Foundations Benchmark v3.0.0</span></li><li><b>Escalada de privilégio</b><span>soma as políticas de cada identidade e aponta as combinações que viram administrador sem dizer "admin"</span></li><li><b>Entre contas</b><span>papel que qualquer conta assume, OIDC sem restrição e fornecedor sem ExternalId</span></li><li><b>Correção</b><span>cada achado explica por que importa e traz o conserto em AWS CLI e Terraform</span></li></ul>
     <div class="stats"><div><b>32</b><span>verificações</span></div><div><b>18</b><span>caminhos de escalada de privilégio</span></div><div><b>v3.0.0</b><span>do CIS AWS</span></div><div><b>0</b><span>chaves guardadas no repositório</span></div></div>
@@ -530,13 +564,15 @@ mitre: [T1059.004, T1105]</pre></figure>
   <article class="painel">
     <span class="tag">Cibersegurança · perícia digital</span>
     <h3>Forensic Lab</h3>
+    <p class="sit ar"><i></i>No ar: dá para testar agora</p>
     <p>Laboratório de investigação digital, feito para responder com prova o que uma perícia pergunta: esta é a mesma evidência que foi coletada? Quem teve acesso, quando e para quê? O que aconteceu, em que ordem? Isso foi um ataque?</p>
+    <figure class="galeria"><img src="telas/forensic-linha.webp" alt="Eventos do caso em UTC; em vermelho, os períodos com achados" loading="lazy" width="1200" height="750"><figcaption>Eventos do caso em UTC; em vermelho, os períodos com achados</figcaption><div><button type="button" aria-pressed="true" data-src="telas/forensic-linha.webp" data-alt="Eventos do caso em UTC; em vermelho, os períodos com achados">Linha do tempo</button><button type="button" aria-pressed="false" data-src="telas/forensic-custodia.webp" data-alt="Cadeia de custódia com cada registro preso ao anterior por hash">Custódia</button><button type="button" aria-pressed="false" data-src="telas/forensic-caso.webp" data-alt="Evidência registrada com SHA-256, SHA-1 e MD5">Evidências</button></div></figure>
     <ul class="mods"><li><b>Evidências</b><span>MD5, SHA-1 e SHA-256 na entrada; arquivo diferente do hash anotado é recusado e a recusa fica registrada</span></li><li><b>Cadeia de custódia</b><span>registros encadeados por SHA-256: mexer em um quebra todos os seguintes</span></li><li><b>Linha do tempo</b><span>logs de Linux, web, Windows e shell em UTC, cada evento com arquivo e linha de origem</span></li><li><b>Correlação</b><span>13 regras que ligam força bruta, acesso, escalada e movimento lateral ao ATT&amp;CK</span></li><li><b>Conferência</b><span>o analisador em Python verifica a cadeia sem depender da API</span></li></ul>
     <figure class="saida"><figcaption>Como cada registro prende o anterior</figcaption><pre>hash = SHA-256( seq, caso, evidência, ação,
                 responsável, data UTC, detalhe,
                 hash anterior )</pre></figure>
     <div class="chips"><span>C#</span><span>ASP.NET Core</span><span>SQLite</span><span>Python</span><span>Angular 22</span><span>Docker</span></div>
-    <div class="botoes"><a class="btn pri" href="https://github.com/beladevduarte/forensic-lab" target="_blank" rel="noopener">Ver repositório</a></div>
+    <div class="botoes"><a class="btn pri" href="https://beladevduarte.github.io/forensic-lab/" target="_blank" rel="noopener">Abrir o caso</a><a class="btn" href="https://github.com/beladevduarte/forensic-lab" target="_blank" rel="noopener">Repositório</a></div>
   </article>
 </section>
 
@@ -545,6 +581,7 @@ mitre: [T1059.004, T1105]</pre></figure>
   <article class="painel">
     <span class="tag">Full stack · de protótipo a produção</span>
     <h3>API de Insumos e Ordens de Produção</h3>
+    <p class="sit pronto"><i></i>Funciona: sobe com Docker, código no PR de evolução</p>
     <p>Uma API em C#/.NET com front-end em Angular para controlar insumos e ordens de produção. Peguei o projeto básico e levei até nível de produção em 12 etapas: subida do zero com Docker, regras de negócio no servidor, busca e paginação, testes, segurança testada com pentest e CI.</p>
     <div class="stats"><div><b>170</b><span>testes (123 API, 47 front)</span></div><div><b>100%</b><span>cobertura das regras</span></div><div><b>13 → 0</b><span>vulnerabilidades no pentest</span></div><div><b>6</b><span>bugs corrigidos com teste</span></div></div>
     <ul class="mods">
@@ -567,6 +604,7 @@ mitre: [T1059.004, T1105]</pre></figure>
   <article class="painel">
     <span class="tag">Hackathon WeHandle × PUC Campinas · jun. 2026</span>
     <h3>Neural Rose</h3>
+    <p class="sit ideia"><i></i>Proposta de hackathon, com apresentação e documentação</p>
     <p>Plataforma de análise preditiva de fornecedores. A partir do CNPJ, coleta dados públicos, calcula um score de 0 a 100 e prevê o risco futuro, para a empresa agir antes que o problema chegue à operação.</p>
     <ul class="mods"><li><b>Score com pesos</b><span>governança 35%, capital social 35%, regularidade fiscal 30%</span></li><li><b>Seis módulos</b><span>painel, ficha do fornecedor, motor de risco futuro, assistente de IA, simulador de cenários e monitoramento contínuo</span></li></ul>
     <div class="chips"><span>IA</span><span>dados públicos</span><span>HTML</span></div>
@@ -579,6 +617,7 @@ mitre: [T1059.004, T1105]</pre></figure>
   <article class="painel">
     <span class="tag">Multiverso</span>
     <h3>Outros projetos</h3>
+    
     <p>Laboratórios de nuvem, qualidade, IA generativa e os primeiros exercícios.</p><ul class="lista"><li>
         <div><span class="tag">Cloud</span><h3>Laboratórios AWS e Infraestrutura como Código</h3><div class="lg">YAML · JSON · AWS</div></div>
         <div>
@@ -649,6 +688,7 @@ mitre: [T1059.004, T1105]</pre></figure>
       <li><span class="quando">jun. 2026</span><b>Hackathon</b><p>Neural Rose, no hackathon WeHandle × PUC Campinas.</p></li>
       <li><span class="quando">dez. 2026</span><b>Projetos completos</b><p>Ocean Eye no ar, com demonstração online, e a API de Insumos levada a nível de produção.</p></li>
       <li><span class="quando">dez. 2026</span><b>Laboratório de segurança</b><p>Cinco projetos de cibersegurança: Sentinel SOC, API Shield, Threat Atlas, Cloud Sentinel e Forensic Lab.</p></li>
+      <li><span class="quando">dez. 2026</span><b>Tecnologia em saúde</b><p>Começo do Fio Clínico, que lê laudos e guarda a origem de cada valor.</p></li>
     </ol></div>
   </div></div>
 </section>

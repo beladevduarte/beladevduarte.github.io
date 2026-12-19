@@ -56,6 +56,16 @@ const baleia = forma(t => {
   return [[rr(-3.2, 3.2), rr(-2.6, 2), rr(-1.8, 1.8)], escala(R() < .2 ? ROSA : CIANO, rr(.15, .6))];
 });
 
+// dupla hélice com uma linha de batimento passando por dentro
+const HELICE = hex(0x35d6c0);
+const batida = x => { const k = ((x % 1.7) + 1.7) % 1.7; return k < .14 ? -k * 1.6 : k < .28 ? -.22 + (k - .14) * 9 : k < .44 ? 1.04 - (k - .28) * 9 : k < .54 ? -.4 + (k - .44) * 4 : 0; };
+const helice = forma(t => {
+  if (t < .6) { const y = rr(-2.3, 2.3), s = R() < .5 ? 0 : 1, a = y * 2.1 + s * PI * .86, q = esfera(.085 * Math.cbrt(R())); return [[Math.cos(a) * 1.05 + q[0], y + q[1], Math.sin(a) * 1.05 + q[2]], s ? mistura(ROSA, LILAS, (y + 2.3) / 9) : HELICE]; }
+  if (t < .82) { const k = Math.floor(R() * 19), y = -2.25 + k * .25, a = y * 2.1, b = a + PI * .86, u = R(); return [[(Math.cos(a) * (1 - u) + Math.cos(b) * u) * 1.05, y + rr(-.018, .018), (Math.sin(a) * (1 - u) + Math.sin(b) * u) * 1.05], escala(u < .5 ? HELICE : ROSA, .7)]; }
+  if (t < .95) { const x = rr(-2.9, 2.9); return [[x, batida(x + .85) * .8 + rr(-.02, .02), rr(-.02, .02)], BRANCO]; }
+  return [[rr(-2.6, 2.6), rr(-2.5, 2.5), rr(-1.4, 1.4)], escala(HELICE, rr(.15, .5))];
+});
+
 const estacao = forma(t => {
   if (t < .82) {
     let q = esfera(1.8);
@@ -171,6 +181,7 @@ export const FORMAS = {
   planeta: { f: planeta, giro: .1, fundo: 0x080a12 },
   joias: { f: joias(null), fundo: 0x0c0816 },
   baleia: { f: baleia, base: -.5, nado: 1, fundo: 0x031525 },
+  helice: { f: helice, giro: .22, fundo: 0x04120f },
   estacao: { f: estacao, base: .1, varre: 1, fundo: 0x0d070d },
   escudo: { f: escudo, base: -.35, fundo: 0x0a0818 },
   globo: { f: globo, giro: .16, base: .8, fundo: 0x05100f },
