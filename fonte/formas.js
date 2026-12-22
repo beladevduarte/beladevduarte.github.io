@@ -143,6 +143,33 @@ const fabrica = forma(t => {
   return [[rr(-2.2, 2.2), -2.02, rr(-.2, 1.4)], escala(VERDE, .7)];
 });
 
+// moeda de um centavo inteira, sobre três servidores: dois de pé e um se despedaçando
+const OURO = hex(0xffd24a), COBRE = hex(0x9a5a1c);
+const servidor = (cx, l, h) => {
+  const bandeja = Math.floor(R() * 3), y = -1.62 + (bandeja - 1) * h, m = R();
+  if (m < .1) return { q: [cx - l * .32 + Math.floor(R() * 3) * .1, y, .36], led: true };
+  const q = [rr(-l, l) / 2, rr(-h, h) * .42, rr(-.35, .35)], e = Math.floor(R() * 3), lim = [l / 2, h * .42, .35];
+  q[e] = R() < .5 ? -lim[e] : lim[e]; if (m < .6) { const o = (e + 1) % 3; q[o] = R() < .5 ? -lim[o] : lim[o]; }
+  return { q: [q[0] + cx, q[1] + y, q[2]] };
+};
+const moeda = forma(t => {
+  const cy = .72, r0 = 1.42;
+  if (t < .2) { const a = R() * TAU, z = rr(-.13, .13), risco = Math.sin(a * 60) > 0; return [[r0 * Math.cos(a), cy + r0 * Math.sin(a), z], risco ? OURO : COBRE]; }
+  if (t < .3) { const a = R() * TAU, r = r0 * (R() < .6 ? 1 : .84) + rr(-.012, .012); return [[r * Math.cos(a), cy + r * Math.sin(a), .13], hex(0xfff0b8)]; }
+  if (t < .46) { const a = R() * TAU, r = Math.sqrt(R()) * r0 * .98, x = r * Math.cos(a), y = r * Math.sin(a); return [[x, cy + y, R() < .8 ? .12 : -.12], escala(mistura(COBRE, OURO, (x + y) / 3 + .5), .5)]; }
+  if (t < .62) {
+    if (R() < .26) return [[rr(-.055, .055), cy + rr(-.88, .88), .2], BRANCO];
+    const a = rr(.24, 1.76) * PI, r = rr(.5, .68); return [[r * Math.cos(a), cy + r * Math.sin(a), .2], BRANCO];
+  }
+  if (t < .96) {
+    const k = Math.floor(R() * 3), { q, led } = servidor((k - 1) * 1.5, 1.15, .36);
+    if (k < 2) return [q, led ? BRANCO : escala(k ? LILAS : VERDE, rr(.6, 1))];
+    const f = Math.pow(R(), 2.2) * 1.5, d = esfera(f * .55);
+    return [[q[0] + f * .45 + d[0], q[1] + d[1] + f * .15, q[2] + d[2]], f < .12 ? VERMELHO : mistura(VERMELHO, SOL, Math.min(1, f))];
+  }
+  return [[rr(-2.3, 2.3), -2.24, rr(-.6, .6)], escala(LILAS, .5)];
+});
+
 // camadas de pétalas: quantidade, raio, altura, abertura da borda
 const PETALAS = [[2, .22, 1.3, 0], [3, .46, 1.28, .03], [3, .76, 1.15, .1], [4, 1.12, .95, .22], [5, 1.5, .62, .4]];
 const rosa = forma(t => {
@@ -181,6 +208,7 @@ export const FORMAS = {
   planeta: { f: planeta, giro: .1, fundo: 0x080a12 },
   joias: { f: joias(null), fundo: 0x0c0816 },
   baleia: { f: baleia, base: -.5, nado: 1, fundo: 0x031525 },
+  moeda: { f: moeda, base: -.3, fundo: 0x0f0b06 },
   helice: { f: helice, giro: .22, fundo: 0x04120f },
   estacao: { f: estacao, base: .1, varre: 1, fundo: 0x0d070d },
   escudo: { f: escudo, base: -.35, fundo: 0x0a0818 },
