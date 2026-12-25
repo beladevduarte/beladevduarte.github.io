@@ -143,6 +143,44 @@ const fabrica = forma(t => {
   return [[rr(-2.2, 2.2), -2.02, rr(-.2, 1.4)], escala(VERDE, .7)];
 });
 
+// esteira em volta, vista de cima: caixas andando, leitor na entrada e uma rampa de cada cor
+const AZUL = hex(0x4f8dff), LIMAO = hex(0xc3ec5a), PAPELAO = hex(0xd9a05b), CORREDOR = [AZUL, LILAS, hex(0x35d6c0), ROSA];
+const pista = s => { // s de 0 a 1 dá a volta inteira
+  const reta = 2.7, r = .66, curva = PI * r, d = (s % 1) * 2 * (reta + curva);
+  if (d < reta) return [d - reta / 2, -r, 0];
+  if (d < reta + curva) { const a = (d - reta) / r - PI / 2; return [reta / 2 + r * Math.cos(a), r * Math.sin(a), a + PI / 2]; }
+  if (d < 2 * reta + curva) return [reta / 2 - (d - reta - curva), r, PI];
+  const a = (d - 2 * reta - curva) / r + PI / 2; return [-reta / 2 + r * Math.cos(a), r * Math.sin(a), a + PI / 2];
+};
+const cubo = (l, a, f) => { // mais pontos nas quinas, para a caixa se ler de longe
+  const lim = [l / 2, a / 2, f / 2], q = lim.map(v => rr(-v, v)), e = Math.floor(R() * 3);
+  q[e] = R() < .5 ? -lim[e] : lim[e];
+  if (R() < .65) { const o = (e + 1 + Math.floor(R() * 2)) % 3; q[o] = R() < .5 ? -lim[o] : lim[o]; }
+  return q;
+};
+const esteira = forma(t => {
+  const [q, cor] = (() => {
+    if (t < .3) { // lona com taliscas
+      const s = R(), [x, z, a] = pista(s), borda = R() < .45, w = borda ? (R() < .5 ? -.24 : .24) : rr(-.22, .22);
+      const talisca = !borda && (s * 46) % 1 < .16;
+      return [[x + Math.sin(a) * w, borda ? rr(-.05, .03) : 0, z - Math.cos(a) * w], borda ? escala(BRANCO, .75) : escala(LILAS, talisca ? .8 : .22)];
+    }
+    if (t < .56) { // caixas, com a tampa na cor da rampa
+      const i = Math.floor(R() * 10), [x, z, a] = pista(i / 10 + .035), b = cubo(.32, .24, .32), c = Math.cos(a), s = Math.sin(a);
+      return [[x + b[0] * c - b[2] * s, b[1] + .14, z + b[0] * s + b[2] * c], b[1] > .11 ? CORREDOR[i % 4] : PAPELAO];
+    }
+    if (t < .64) { // leitor
+      const u = R() * 1.5, x = -1.12, y = u < .5 ? u * 1.6 : u < 1 ? .8 : (u - 1) * 1.6, z = -.66 + (u < .5 ? -.36 : u < 1 ? rr(-.36, .36) : .36);
+      return R() < .22 ? [[x, rr(.05, .75), -.66 + rr(-.3, .3)], VERMELHO] : [[x + rr(-.05, .05), y, z + rr(-.03, .03)], LIMAO];
+    }
+    const i = Math.floor(R() * 6), lado = i < 3 ? -1 : 1, x = (i % 3 - 1) * 1.02 + .18, k = CORREDOR[(i + (lado > 0 ? 1 : 0)) % 4];
+    if (R() < .4) { const u = R(), b = R() < .5; return [[x + (b ? (R() < .5 ? -.2 : .2) : rr(-.2, .2)), -u * .42 + (b ? .05 : 0), lado * (.92 + u * .62)], escala(k, b ? 1 : .5)]; }
+    const n = Math.floor(R() * (2 + i % 3)), b = cubo(.42, .2, .34); // pilha na ponta da rampa
+    return [[x + b[0], -.46 + n * .22 + b[1], lado * 1.74 + b[2]], mistura(PAPELAO, k, b[1] > .08 ? .8 : .25)];
+  })();
+  return [gira(q.map(v => v * 1.03), .62), cor];
+});
+
 // moeda de um centavo inteira, sobre três servidores: dois de pé e um se despedaçando
 const OURO = hex(0xffd24a), COBRE = hex(0x9a5a1c);
 const servidor = (cx, l, h) => {
@@ -208,6 +246,7 @@ export const FORMAS = {
   planeta: { f: planeta, giro: .1, fundo: 0x080a12 },
   joias: { f: joias(null), fundo: 0x0c0816 },
   baleia: { f: baleia, base: -.5, nado: 1, fundo: 0x031525 },
+  esteira: { f: esteira, base: -.3, fundo: 0x080c12 },
   moeda: { f: moeda, base: -.3, fundo: 0x0f0b06 },
   helice: { f: helice, giro: .22, fundo: 0x04120f },
   estacao: { f: estacao, base: .1, varre: 1, fundo: 0x0d070d },
