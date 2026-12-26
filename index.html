@@ -606,14 +606,14 @@ mitre: [T1059.004, T1105]</pre></figure>
   </article>
 </section>
 
-<section class="setor fig-d" id="insumos" data-forma="fabrica" data-lado="d" data-fala="Oficina da nave: 170 testes e nenhum parafuso solto." style="--cor:#3fe08e">
+<section class="setor fig-d" id="insumos" data-forma="fabrica" data-lado="d" data-fala="Oficina da nave: 215 testes e nenhum parafuso solto." style="--cor:#3fe08e">
   <div class="vitrine"><img class="still" src="telas/cena-fabrica.webp" alt="Engrenagens e caixas empilhadas formadas por pontos de luz" loading="lazy" width="900" height="900"><div class="placa"><b>Oficina</b><span>Onde a nave é montada</span></div></div>
   <article class="painel">
     <span class="tag">Full stack · de protótipo a produção</span>
     <h3>API de Insumos e Ordens de Produção</h3>
     <p class="sit pronto"><i></i>Funciona: sobe na sua máquina com Docker</p>
     <p>Uma API em C#/.NET com front-end em Angular para controlar insumos e ordens de produção. Peguei o projeto básico e levei até nível de produção em 12 etapas: subida do zero com Docker, regras de negócio no servidor, busca e paginação, testes, segurança testada com pentest e CI.</p>
-    <div class="stats"><div><b>170</b><span>testes (123 API, 47 front)</span></div><div><b>100%</b><span>cobertura das regras</span></div><div><b>13 → 0</b><span>vulnerabilidades no pentest</span></div><div><b>6</b><span>bugs corrigidos com teste</span></div></div>
+    <div class="stats"><div><b>215</b><span>testes (166 API, 49 front)</span></div><div><b>100%</b><span>cobertura das regras</span></div><div><b>13 → 0</b><span>vulnerabilidades no pentest</span></div><div><b>6</b><span>bugs corrigidos com teste</span></div></div>
     <ul class="mods">
           <li><b>Subida do zero</b><span>docker compose up, connection string por ambiente, migrations aplicadas na subida</span></li>
           <li><b>Migrations</b><span>histórico original restaurado, sem perder dados de quem já usava</span></li>
@@ -695,7 +695,7 @@ mitre: [T1059.004, T1105]</pre></figure>
     <div class="head"><div><h2>Como eu trabalho</h2><p class="lead">O que se repete nos meus repositórios, e dá para conferir em cada um.</p></div></div>
     <div class="princ">
       <div><h3>Decisão escrita</h3><p>Projeto grande tem o porquê documentado: manual de uso, registro de decisões, o que ficou de fora e os riscos aceitos.</p><code>DECISOES.md · Manual.md</code></div>
-      <div><h3>Teste junto da mudança</h3><p>Bug corrigido vem com o teste que falhava antes. Regra de negócio tem cobertura medida, com limite mínimo no CI.</p><code>170 testes na API de Insumos</code></div>
+      <div><h3>Teste junto da mudança</h3><p>Bug corrigido vem com o teste que falhava antes. Regra de negócio tem cobertura medida, com limite mínimo no CI.</p><code>215 testes na API de Insumos</code></div>
       <div><h3>Segurança desde o começo</h3><p>Ataco o próprio sistema antes de entregar e registro o resultado antes e depois da correção.</p><code>PENTEST.md · 13 → 0</code></div>
       <div><h3>Entrega em partes</h3><p>Funcionalidade entra por pull request, com título que diz o que muda e CI rodando em cada parte.</p><code>12 PRs no Ocean Eye</code></div>
       <div><h3>Dado com origem</h3><p>A interface diz de onde veio cada número e separa dado real, dado de campo e dado simulado.</p><code>selos OBIS · NOAA · Simulado</code></div>
