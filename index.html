@@ -653,7 +653,7 @@ mitre: [T1059.004, T1105]</pre></figure>
         <div>
           <p>Quatro laboratórios práticos na AWS, cada um documentado no próprio repositório.</p>
           <ul>
-            <li>Upload no S3 dispara uma função Lambda que processa o arquivo, com simulação local no LocalStack</li>
+            <li>Upload no S3 aciona uma função Lambda que registra o arquivo no DynamoDB, com testes que rodam sem conta da AWS</li>
             <li>Workflow no Step Functions com desvio condicional, paralelismo e tratamento de falha</li>
             <li>EC2 com AMIs e snapshots para backup e recriação de instâncias</li>
             <li>Stacks provisionadas com CloudFormation em YAML e JSON</li>
@@ -662,16 +662,16 @@ mitre: [T1059.004, T1105]</pre></figure>
         <div class="ir"><a href="https://github.com/beladevduarte/AWS-tarefas-automatizadas-lambda-s3" target="_blank" rel="noopener">Lambda e S3 ↗</a></div>
       </li>
       <li>
-        <div><span class="tag">Qualidade de software</span><h3>Testes manuais funcionais</h3><div class="lg">BDD · Jira · Zephyr · Confluence</div></div>
+        <div><span class="tag">Qualidade de software</span><h3>Testes funcionais e automação</h3><div class="lg">Playwright · BDD · Jira · Zephyr · Confluence</div></div>
         <div>
-          <p>A rotina de QA num time ágil, da análise do requisito ao ciclo de testes, sobre uma loja de demonstração.</p>
+          <p>A rotina de QA num time ágil, do requisito ao relatório de bug, sobre uma loja com seis defeitos para encontrar.</p>
           <ul>
             <li>Fluxo de trabalho do time e ciclo de vida do bug</li>
             <li>User stories no padrão INVEST, como login e pagamento via Pix, com mapa mental</li>
-            <li>Casos de teste passo a passo e em BDD (Dado / Quando / Então)</li>
+            <li>16 casos de teste passo a passo, em BDD (Dado / Quando / Então) e automatizados com Playwright</li>
           </ul>
         </div>
-        <div class="ir"><a href="https://github.com/beladevduarte/Projeto-de-QA-Testes-de-Software" target="_blank" rel="noopener">Projeto de QA ↗</a><a href="https://github.com/beladevduarte/Marketown_QA_Challenge" target="_blank" rel="noopener">Desafio Marketown ↗</a></div>
+        <div class="ir"><a href="https://beladevduarte.github.io/Projeto-de-QA-Testes-de-Software/loja/?defeitos=todos" target="_blank" rel="noopener">Procurar os defeitos ↗</a><a href="https://github.com/beladevduarte/Projeto-de-QA-Testes-de-Software" target="_blank" rel="noopener">Projeto de QA ↗</a></div>
       </li>
       <li>
         <div><span class="tag">IA generativa</span><h3>Natural ou Fake Natty?</h3><div class="lg">IA generativa · conteúdo</div></div>
