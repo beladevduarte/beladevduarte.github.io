@@ -6,7 +6,7 @@
     "build": "esbuild fonte/cena.js --bundle --minify --format=iife --target=es2021 --outfile=cena.js"
   },
   "devDependencies": {
-    "esbuild": "0.24.0",
+    "esbuild": "0.28.2",
     "three": "0.170.0"
   }
 }
